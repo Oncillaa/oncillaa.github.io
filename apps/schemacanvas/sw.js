@@ -1,6 +1,6 @@
 // Optional, explicit offline mode. Only precache this app's known static files.
 const base = self.registration.scope;
-const prefix='schemacanvas-static:'+base+':', cacheName=prefix+'1.0.0-1';
+const prefix='schemacanvas-static:'+base+':', cacheName=prefix+'1.0.0-2';
 const paths=['','index.html','src/app.mjs','src/strings.mjs','src/model.mjs','src/demo.mjs','src/style.css','docs/mark.svg'];
 const urls=paths.map(p=>new URL(p,base).href), allow=new Set(urls);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
