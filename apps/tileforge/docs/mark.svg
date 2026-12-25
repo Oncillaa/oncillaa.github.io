@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>TileForge original mark</title><path fill="#14222d" stroke="#799db6" stroke-width="2" d="M2 2h60v60H2z"/>
+<g fill="#a8c9df"><path d="M11 11h18v18H11z"/><path d="M35 11h18v18H35z" opacity=".58"/><path d="M11 35h18v18H11z" opacity=".58"/></g>
+<path fill="#c6b486" d="M35 35h18v18H35z"/><path d="M15 15h10m14 24h10v10" fill="none" stroke="#eef3ed" stroke-width="2" opacity=".85"/>
+</svg>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#152125" />
+    <meta
+      name="description"
+      content="Design legible double-sided study cards, proof the front/back alignment and print them locally on A4 or Letter."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>CardPress · Duplex study cards</title>
+    <style id="paper-style"></style>
+  </head>
+  <body>
+    <a id="skip" class="skip" href="#workspace">Skip to workspace</a>
+    <div id="shell">
+      <header class="mast">
+        <div class="brand">
+          <img src="./assets/mark.svg" alt="" width="42" height="42" />
+          <div>
+            <strong>CardPress<span>.</span></strong
+            ><small data-t="subtitle">Duplex study-card studio</small>
+          </div>
+        </div>
+        <div class="mast-mid">
+          <span class="pulse"></span
+          ><span data-t="localPrivacy">Local only · no upload</span>
+        </div>
+        <div class="head-tools">
+          <button id="lang" class="quiet" type="button">Русский</button
+          ><button id="import" type="button" data-t="import">Import</button
+          ><button id="export" type="button" data-t="export">Export</button
+          ><button id="print" type="button" class="main-button" data-t="print">
+            Print / PDF
+          </button>
+        </div>
+      </header>
+      <main id="workspace">
+        <div class="intro">
+          <div class="intro-desc">
+            <p class="kicker">
+              <i></i><span data-t="brand">Oncilla / Print room</span>
+            </p>
+            <label for="deck-title" class="a11y" data-t="deck">Deck name</label
+            ><input
+              id="deck-title"
+              class="deck-title"
+              maxlength="72"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="deck-line">
+              <span data-t="deckLabel">STUDY DECK</span><em>/</em
+              ><span id="save-state"></span>
+            </p>
+          </div>
+          <div class="statset">
+            <div><b id="num-cards">09</b><span data-t="count">cards</span></div>
+            <div>
+              <b id="num-sheets">02</b><span data-t="sheets">sheets</span>
+            </div>
+            <div>
+              <b id="num-faces">04</b><span data-t="faces">printed sides</span>
+            </div>
+          </div>
+        </div>
+        <nav id="mobile-tabs" class="mobile-tabs" aria-label="Workspace panels">
+          <button
+            type="button"
+            data-panel="proof"
+            aria-pressed="true"
+            data-t="tabSheet"
+          >
+            Proof</button
+          ><button
+            type="button"
+            data-panel="cards"
+            aria-pressed="false"
+            data-t="tabCards"
+          >
+            Cards</button
+          ><button
+            type="button"
+            data-panel="setup"
+            aria-pressed="false"
+            data-t="tabSetup"
+          >
+            Layout
+          </button>
+        </nav>
+        <div class="layout" data-panel="proof" id="layout">
+          <aside class="inventory">
+            <div class="panel-top">
+              <span class="kicker" data-t="fleet">DECK INDEX</span
+              ><span class="folio">01</span>
+            </div>
+            <div id="cardlist" class="cardlist"></div>
+            <button id="add" type="button" class="outline full" data-t="add">
+              + Add card
+            </button>
+            <div class="local-tools">
+              <button
+                id="save"
+                type="button"
+                class="outline full"
+                data-t="save"
+              >
+                Save on device
+              </button>
+              <p data-t="storageNote">
+                Your deck stays in this tab until you save or export it.
+              </p>
+              <div class="fine-actions">
+                <button id="reset" type="button" data-t="reset">
+                  Restore sample deck</button
+                ><button id="forget" type="button" data-t="localErase">
+                  Forget saved copy
+                </button>
+              </div>
+            </div>
+          </aside>
+          <section class="proofbox">
+            <div class="panel-top">
+              <span class="kicker" data-t="display">SHEET PROOF</span
+              ><span class="folio">02</span>
+            </div>
+            <div class="pressbar">
+              <div class="switch" id="sides">
+                <button
+                  id="side-front"
+                  type="button"
+                  data-t="frontView"
+                  aria-pressed="true"
+                >
+                  Front proof</button
+                ><button
+                  id="side-back"
+                  type="button"
+                  data-t="backView"
+                  aria-pressed="false"
+                >
+                  Back proof
+                </button>
+              </div>
+              <div class="pager">
+                <button id="prev" type="button" aria-label="Previous sheet">
+                  ‹</button
+                ><span id="page-label"></span
+                ><button id="next" type="button" aria-label="Next sheet">
+                  ›
+                </button>
+              </div>
+            </div>
+            <div class="proofstage">
+              <div class="ruler-top"></div>
+              <div class="paper-scale"><div id="proof-view"></div></div>
+              <p class="proofcaption" id="paper-caption"></p>
+            </div>
+            <div class="proof-foot">
+              <span data-t="screen"
+                >Screen preview is scaled; printed sizes are in mm.</span
+              ><span class="crossmark" aria-hidden="true">⌖</span>
+            </div>
+          </section>
+          <div class="inspector">
+            <section class="editor">
+              <div class="panel-top">
+                <span class="kicker" data-t="edit">CARD EDITOR</span
+                ><span class="folio" id="sel-num">01</span>
+              </div>
+              <label
+                ><span data-t="front">Front</span
+                ><textarea
+                  id="front"
+                  rows="2"
+                  maxlength="150"
+                ></textarea></label
+              ><label
+                ><span data-t="back">Back</span
+                ><textarea id="back" rows="3" maxlength="500"></textarea></label
+              ><label
+                ><span data-t="tag">Topic</span
+                ><input id="tag" maxlength="32" autocomplete="off"
+              /></label>
+              <div class="editor-tools">
+                <button id="up" type="button" data-t="up">Move up</button
+                ><button id="down" type="button" data-t="down">Move down</button
+                ><button id="clone" type="button" data-t="copy">
+                  Duplicate</button
+                ><button id="delete" type="button" data-t="drop">Delete</button>
+              </div>
+            </section>
+            <section class="settings">
+              <div class="panel-top">
+                <span class="kicker" data-t="setup">PRINT SETUP</span
+                ><span class="folio">03</span>
+              </div>
+              <div class="settings-grid">
+                <label
+                  ><span data-t="paper">Paper</span
+                  ><select id="paper">
+                    <option value="A4">A4 · 210 × 297</option>
+                    <option value="Letter">Letter · 8.5 × 11"</option>
+                  </select></label
+                ><label
+                  ><span data-t="stock">Card stock</span
+                  ><select id="stock">
+                    <option value="pocket" data-t="m1"></option>
+                    <option value="classic" data-t="m2"></option>
+                    <option value="index" data-t="m3"></option>
+                    <option value="square" data-t="m4"></option></select
+                ></label>
+                <label
+                  ><span data-t="margin">Minimum margin</span
+                  ><select id="margin"></select></label
+                ><label
+                  ><span data-t="gutter">Gutter</span
+                  ><select id="gutter"></select
+                ></label>
+              </div>
+              <label
+                ><span data-t="flip">Duplex edge</span
+                ><select id="flip">
+                  <option value="long" data-t="long">Long edge</option>
+                  <option value="short" data-t="short">Short edge</option>
+                </select></label
+              >
+              <div class="checks">
+                <label
+                  ><input type="checkbox" id="marks" /><span data-t="marks"
+                    >Cut outlines</span
+                  ></label
+                ><label
+                  ><input type="checkbox" id="numbers" /><span data-t="numbers"
+                    >Card numbers</span
+                  ></label
+                >
+              </div>
+            </section>
+            <section class="preflight">
+              <div class="kicker" data-t="info">READABILITY CHECK</div>
+              <div id="report"></div>
+              <details>
+                <summary data-t="guide">Press notes</summary>
+                <p data-t="guideText"></p>
+                <p data-t="flowText"></p>
+              </details>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>ONCILLA <em>/</em> CARDPRESS <em>/</em> 1.0</span
+        ><span data-t="badge">LOCAL PRESS</span>
+      </footer>
+    </div>
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="dialog-top">
+        <span class="kicker">CARDPRESS / 01</span
+        ><button type="button" data-close="import-dialog" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <h2 id="import-title" data-t="importTitle">Import study cards</h2>
+      <p data-t="importIntro"></p>
+      <label class="filelabel"
+        ><input type="file" id="file" accept=".json,.tsv,.txt" /><span
+          class="outline"
+          data-t="importFile"
+          >Choose file…</span
+        ></label
+      ><label
+        ><span data-t="paste">Or paste TSV</span
+        ><textarea
+          id="paste"
+          rows="6"
+          minlength="1"
+          maxlength="524288"
+          spellcheck="false"
+        ></textarea>
+      </label>
+      <p class="inline-error" id="import-error" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" data-close="import-dialog" data-t="cancel">
+          Cancel</button
+        ><button
+          type="button"
+          id="apply-tsv"
+          class="main-button"
+          data-t="apply"
+        >
+          Replace deck
+        </button>
+      </div>
+    </dialog>
+    <dialog id="export-dialog" aria-labelledby="export-title">
+      <div class="dialog-top">
+        <span class="kicker">CARDPRESS / 02</span
+        ><button type="button" data-close="export-dialog" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <h2 id="export-title" data-t="exportTitle">Export your deck</h2>
+      <div class="exportrow">
+        <button id="html" type="button" data-t="html"></button>
+        <p data-t="htmlHint"></p>
+      </div>
+      <div class="exportrow">
+        <button id="json" type="button" data-t="proj"></button>
+        <p data-t="jsonHint"></p>
+      </div>
+      <div class="exportrow">
+        <button id="tsv" type="button" data-t="tsv"></button>
+        <p data-t="tsvHint"></p>
+      </div>
+      <div class="exportrow">
+        <button id="safetsv" type="button" data-t="safeTSV"></button>
+        <p data-t="safeTSVHint"></p>
+      </div>
+      <p data-t="printHint"></p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="measure" aria-hidden="true" inert></div>
+    <div id="printed"></div>
+    <div id="print-warning"></div>
+    <script src="./src/app.mjs" type="module"></script>
+  </body>
+</html>

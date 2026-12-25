@@ -1107,3 +1107,18 @@ dialog h2 {
     font-size: 10px;
   }
 }
+
+/* Mobile follow-up: give the compact proof controls real hit areas, not just larger text. */
+@media (max-width: 700px) {
+  #lang, #demo, #best, #ink-active, #paper-active, #swap {
+    min-width: 32px;
+    min-height: 32px;
+    touch-action: manipulation;
+  }
+  #ink-active, #paper-active { padding-inline: 3px; }
+  #swap { flex: 0 0 32px; }
+  .hexline input[type="color"] { width: 26px; height: 28px; }
+  .hexline input[type="text"] { min-height: 28px; max-width: 100%; }
+  #suggestions summary { min-height: 30px; line-height: 28px; }
+  .pane-head { min-height: 39px; }
+}

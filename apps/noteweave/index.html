@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="theme-color" content="#11151d">
+  <meta name="description" content="A quiet, private Markdown notebook with local storage and portable backups.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>NoteWeave · Local Markdown notebook</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work" data-msg="Skip to notebook">Skip to notebook</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <div class="brand"><img src="./assets/mark.svg" width="35" height="35" alt=""><strong>NoteWeave<span>.</span></strong></div>
+      <span class="brand-caption" data-msg="ONCILLA LAB / NOTES">ONCILLA LAB / NOTES</span>
+      <div class="top-tools">
+        <button id="lang" class="button secondary language" type="button" aria-label="Switch to Russian">RU</button>
+        <button id="vault" class="button secondary" type="button"><span aria-hidden="true">⌑</span><span class="wide-label" data-msg="Backups">Backups</span><span class="small-label" data-msg="Copies">Copies</span></button>
+        <button id="new-note" class="button primary" type="button"><span aria-hidden="true">＋</span><span class="wide-label" data-msg="New note">New note</span><span class="small-label" data-msg="New">New</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame main" id="work">
+    <header class="intro">
+      <div>
+        <p class="eyebrow"><i></i><span data-msg="PERSONAL WORKSPACE // 01">PERSONAL WORKSPACE // 01</span></p>
+        <h1 data-msg="Notebook">Notebook</h1>
+        <p class="subtitle" data-msg="A quiet place for your notes, plans, and code.">A quiet place for your notes, plans, and code.</p>
+      </div>
+      <div class="storage-stamp" id="storage-stamp">
+        <span class="storage-dot" aria-hidden="true"></span>
+        <span><strong id="save-state">Local draft</strong><small id="save-detail">No account or sync</small></span>
+      </div>
+    </header>
+    <p id="storage-warning" class="warning" role="status" hidden></p>
+
+    <div class="desk">
+      <aside class="library panel" aria-labelledby="library-title">
+        <details id="library-details" open>
+          <summary class="panel-heading library-heading">
+            <span class="panel-icon" aria-hidden="true">▤</span>
+            <span><strong id="library-title" data-msg="Notes library">Notes library</strong><small id="note-count"></small></span>
+            <span class="expand-symbol" aria-hidden="true"></span>
+          </summary>
+          <div class="library-inner">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Search title, text, tags..." aria-label="Search notes"></label>
+            <label class="sort-label"><span data-msg="Sort">Sort</span><select id="sort"><option value="updated" data-msg="Recent">Recent</option><option value="title" data-msg="Title">Title</option></select></label>
+            <div class="section-label"><span data-msg="TAGS">TAGS</span><button id="tag-clear" class="quiet" type="button" data-msg="Clear" hidden>Clear</button></div>
+            <div id="tag-list" class="tag-list"></div>
+            <div class="section-label note-list-heading"><span data-msg="YOUR NOTES">YOUR NOTES</span><span id="results"></span></div>
+            <ul id="note-list" class="note-list"></ul>
+            <p id="no-notes" class="empty" hidden data-msg="No notes match this filter.">No notes match this filter.</p>
+          </div>
+        </details>
+      </aside>
+
+      <section class="workbench panel" aria-labelledby="selected-heading">
+        <header class="document-header" id="document-head">
+          <div class="document-label"><span class="document-mark" aria-hidden="true">⊞</span><span>
+            <strong id="selected-heading" data-msg="Working note">Working note</strong>
+            <small id="updated"></small>
+          </span></div>
+          <div class="document-actions">
+            <button id="download-note" type="button" class="button secondary"><span aria-hidden="true">↓</span><span data-msg="Markdown">Markdown</span></button>
+            <button id="delete-note" type="button" class="button secondary danger" aria-label="Delete note" title="Delete note"><span aria-hidden="true">×</span></button>
+          </div>
+        </header>
+        <div id="empty-note" class="empty-note" hidden>
+          <span class="document-mark" aria-hidden="true">⌁</span><h2 data-msg="Your next idea goes here.">Your next idea goes here.</h2><p data-msg="Create a note or choose one from the library.">Create a note or choose one from the library.</p>
+          <button id="empty-new" class="button primary" type="button" data-msg="New note">New note</button>
+        </div>
+        <div id="notebook">
+          <div class="metadata">
+            <label class="title"><span class="field-label" data-msg="TITLE">TITLE</span><input id="title" maxlength="160" type="text" autocomplete="off"></label>
+            <label class="tags"><span class="field-label" data-msg="TAGS · SEPARATE WITH COMMAS">TAGS · SEPARATE WITH COMMAS</span><input id="tags" type="text" autocomplete="off"></label>
+          </div>
+          <p id="edit-error" class="error" role="alert" hidden></p>
+          <div class="workspace-bar">
+            <div class="view-options" role="group" data-label="Notebook view" aria-label="Notebook view">
+              <button id="view-edit" type="button" aria-pressed="false" data-msg="Edit">Edit</button>
+              <button id="view-split" type="button" aria-pressed="true" data-msg="Split">Split</button>
+              <button id="view-preview" type="button" aria-pressed="false" data-msg="Preview">Preview</button>
+            </div>
+            <span id="size-note"></span>
+          </div>
+          <div class="writing-area" id="writing-area" data-view="split">
+            <section id="editor-pane" class="editor-pane" aria-labelledby="editor-heading">
+              <header class="pane-head"><span id="editor-heading" data-msg="MARKDOWN SOURCE">MARKDOWN SOURCE</span><span class="source-label">.md</span></header>
+              <label class="sr-only" for="markdown" data-msg="Markdown source">Markdown source</label>
+              <textarea rows="19" id="markdown" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </section>
+            <section id="preview-pane" class="preview-pane" aria-labelledby="preview-heading">
+              <header class="pane-head"><span id="preview-heading" data-msg="LIVE PREVIEW">LIVE PREVIEW</span><span class="live"><i></i><span data-msg="safe preview">safe preview</span></span></header>
+              <article id="preview" class="preview"></article>
+              <p id="preview-limit" class="preview-limit" data-msg="Preview shortened to keep the page responsive. The source remains intact." hidden>Preview shortened to keep the page responsive. The source remains intact.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="privacy"><span aria-hidden="true">◈</span><span data-msg="No upload or remote sync. Export a backup before clearing browser data.">No upload or remote sync. Export a backup before clearing browser data.</span><span class="limits" data-msg="2 MiB vault · 200 notes">2 MiB vault · 200 notes</span></footer>
+    <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+    <p class="toast" id="toast" hidden></p>
+    <noscript><p>NoteWeave needs JavaScript to process Markdown locally.</p></noscript>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <header class="dialog-heading"><h2 id="dialog-title"></h2><button id="dialog-close" class="button secondary danger" type="button" aria-label="Close dialog">×</button></header>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
