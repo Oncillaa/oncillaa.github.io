@@ -1,3 +1,5 @@
+![Oncilla — Digital Archive design identity](assets/archive/profile.jpg)
+
 # Oncilla Night Lab — демонстрации
 
 ## Флагманские приложения

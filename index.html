@@ -3,30 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0e16">
+  <meta name="theme-color" content="#101011">
   <meta name="description" content="Девять локальных инструментов Oncilla: демонстрации интерфейсов, интерактивные HTML-отчёты и открытый исходный код.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Oncilla Night Lab — демонстрации</title>
+  <link rel="icon" href="./archive-assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./archive.css">
   <script defer src="./catalog.js"></script>
 </head>
-<body>
+<body class="archive archive-night">
   <a class="skip-link" href="#catalog">К каталогу проектов</a>
   <header class="top">
     <div class="shell top-inner">
-      <a class="brand" href="./index.html" aria-label="Oncilla Night Lab — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text"><strong>ONCILLA</strong><small>NIGHT LAB</small></span></a>
-      <span class="top-label">Открытая лаборатория</span>
+      <a class="brand" href="./index.html" aria-label="Oncilla Night Lab — главная"><img src="./archive-assets/mark.svg" alt="" width="43" height="43"><span class="brand-text"><strong>ONCILLA</strong><small>DIGITAL ARCHIVE</small></span></a>
+      <span class="archive-edition">COLLECTION / 2026</span><nav class="archive-nav" aria-label="Коллекции"><a href="./" aria-current="page">Инструменты</a><a href="./apps/">Мастерская</a><a href="./flagships/">Флагманы</a></nav>
       <a class="external-link" href="https://github.com/Oncillaa">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="eyebrow"><span class="blue-dot" aria-hidden="true"></span> ONCILLA / MIDNIGHT SERIES</p>
-        <h1 id="page-title">Инженерные инструменты.<br><span>В действии.</span></h1>
+        <p class="eyebrow"><span class="blue-dot" aria-hidden="true"></span> ONCILLA / DIGITAL ARCHIVE</p>
+        <h1 id="page-title">Инженерный<br>архив<span>.</span></h1>
         <p class="intro-text">Исследуй журналы, сравнивай контракты и схемы, проверяй качество и сборки. Открой реальные локальные интерфейсы и отчёты из демонстрационных данных.</p>
         <div class="catalog-nav"><a class="primary jump" href="#catalog">Смотреть проекты <span aria-hidden="true">↓</span></a> <a class="primary jump workshop-link" href="./apps/">Мастерская приложений <span aria-hidden="true">→</span></a> <a class="primary jump workshop-link" href="./flagships/">Три флагмана <span aria-hidden="true">→</span></a></div>
       </div>
+      <figure class="archive-hero-art"><img src="./archive-assets/lab.jpg" width="1000" height="667" alt=""><figcaption><span>PLATE / 001</span><span>MONOLITH SERIES</span></figcaption></figure>
       <aside class="intro-facts" aria-label="Состав коллекции">
         <div class="facts-head"><span>КОЛЛЕКЦИЯ</span><span class="label"><span class="blue-dot" aria-hidden="true"></span> DEMO</span></div>
         <div class="facts-row"><strong>09</strong><span>проектов</span></div>
@@ -36,7 +39,7 @@
       </aside>
     </section>
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / КАТАЛОГ</p><h2 id="catalog-title">Найди нужный инструмент</h2></div><p class="section-note">Демо открывается отдельно.<br>Выборка и поиск работают локально.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">01 / КАТАЛОГ</p><h2 id="catalog-title">Каталог инструментов</h2></div><p class="section-note">Демо открывается отдельно.<br>Выборка и поиск работают локально.</p></div>
       <div class="filters" aria-label="Фильтры каталога">
         <div class="filter-buttons" role="group" aria-label="Формат демонстрации">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Все 9</button>
@@ -48,39 +51,39 @@
       <div class="count-line"><span id="result-count" role="status" aria-live="polite" aria-atomic="true">Показано 9 из 9</span><span class="count-note">Отчёты используют синтетические данные</span></div>
       <div class="grid" id="projects">
         <article class="card" data-type="interface" data-keywords="tracelens логи журнал jsonl observability события отладка мониторинг сеть лог анализ браузер log">
-          <a class="cover" href="./tracelens/index.html" aria-label="Демо TraceLens"><img src="./assets/tracelens.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./tracelens/index.html" aria-label="Демо TraceLens"><img src="./assets/archive/tracelens.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag tag-blue">Браузерное приложение</span><span class="category">Логи</span></div><h3>TraceLens</h3><p>Просматривай JSONL и обычные журналы, фильтруй события, исследуй временную шкалу и выгружай выбранные записи. Свои логи можно открыть локально в браузере.</p><div class="card-actions"><a class="primary" href="./tracelens/index.html">Открыть приложение <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/tracelens" aria-label="Исходный код TraceLens">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/tracelens/releases" aria-label="Релизы TraceLens">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="interface" data-keywords="atlasforge atlas forge спрайт иконка игры png ui упаковка атлас texture game sprite графика координаты">
-          <a class="cover" href="./atlasforge/index.html" aria-label="Демо AtlasForge"><img src="./assets/atlasforge.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./atlasforge/index.html" aria-label="Демо AtlasForge"><img src="./assets/archive/atlasforge.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag tag-blue">Инспектор атласа</span><span class="category">Игровой UI</span></div><h3>AtlasForge Lite</h3><p>Изучай собранный PNG-атлас: находи спрайты, выбирай фон и смотри координаты кадров. Для упаковки собственных PNG используется локальная CLI.</p><div class="card-actions"><a class="primary" href="./atlasforge/index.html">Открыть атлас <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/atlasforge" aria-label="Исходный код AtlasForge">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/atlasforge/releases" aria-label="Релизы AtlasForge">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="contractlens openapi api json старый клиент контракт схема совместимость breaking change регрессия endpoints методы">
-          <a class="cover" href="./contractlens/index.html" aria-label="Демо ContractLens"><img src="./assets/contractlens.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./contractlens/index.html" aria-label="Демо ContractLens"><img src="./assets/archive/contractlens.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">API</span></div><h3>ContractLens</h3><p>Сравнивай две JSON-спецификации OpenAPI. Демо показывает изменения, способные нарушить совместимость старых клиентов, с фильтрами и поиском.</p><div class="card-actions"><a class="primary" href="./contractlens/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/contractlens" aria-label="Исходный код ContractLens">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/contractlens/releases" aria-label="Релизы ContractLens">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="evallens eval ии ai модели llm результаты тесты regression регрессии ответы оценка сравнение quality">
-          <a class="cover" href="./evallens/index.html" aria-label="Демо EvalLens"><img src="./assets/evallens.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./evallens/index.html" aria-label="Демо EvalLens"><img src="./assets/archive/evallens.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Качество ИИ</span></div><h3>EvalLens</h3><p>Смотри, какие проверки модели прошли, сломались или исправились между двумя выгрузками. Интерактивный пример показывает результаты по отдельным кейсам.</p><div class="card-actions"><a class="primary" href="./evallens/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/evallens" aria-label="Исходный код EvalLens">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/evallens/releases" aria-label="Релизы EvalLens">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="releaseproof release zip архив integrity hash sha256 манифест хеш проверка релиз сборка артефакты пути целостность">
-          <a class="cover" href="./releaseproof/index.html" aria-label="Демо ReleaseProof"><img src="./assets/releaseproof.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./releaseproof/index.html" aria-label="Демо ReleaseProof"><img src="./assets/archive/releaseproof.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Артефакты</span></div><h3>ReleaseProof</h3><p>Проверяй файлы по SHA-256-манифесту и метаданные ZIP, не распаковывая архив. Пример отчёта демонстрирует найденные проблемы.</p><div class="card-actions"><a class="primary" href="./releaseproof/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/releaseproof" aria-label="Исходный код ReleaseProof">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/releaseproof/releases" aria-label="Релизы ReleaseProof">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="envcompass python node js nodejs docker ci версии окружение зависимости toolchain drift конфигурация setup">
-          <a class="cover" href="./envcompass/index.html" aria-label="Демо EnvCompass"><img src="./assets/envcompass.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./envcompass/index.html" aria-label="Демо EnvCompass"><img src="./assets/archive/envcompass.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Окружение</span></div><h3>EnvCompass</h3><p>Замечай расхождения в версиях Python и Node.js между кодом, Docker и CI. Демо указывает связанные файлы; программа ничего не устанавливает.</p><div class="card-actions"><a class="primary" href="./envcompass/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/envcompass" aria-label="Исходный код EnvCompass">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/envcompass/releases" aria-label="Релизы EnvCompass">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="mcp inspector model context protocol инструменты схема параметры tool contract совместимость клиент сервер ai ии">
-          <a class="cover" href="./mcp-inspector/index.html" aria-label="Демо MCP Inspector"><img src="./assets/mcp-inspector.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./mcp-inspector/index.html" aria-label="Демо MCP Inspector"><img src="./assets/archive/mcp-inspector.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">MCP</span></div><h3>MCP Inspector</h3><p>Сравнивай локальные экспорты схем MCP-инструментов: новые параметры, удалённые инструменты и изменения ответа. Без подключения к MCP-серверу.</p><div class="card-actions"><a class="primary" href="./mcp-inspector/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/mcp-inspector" aria-label="Исходный код MCP Inspector">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/mcp-inspector/releases" aria-label="Релизы MCP Inspector">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="contextparcel context pack ai ии файлы контекст redaction markdown json манифест privacy приватность локально секреты">
-          <a class="cover" href="./contextparcel/index.html" aria-label="Демо ContextParcel"><img src="./assets/contextparcel.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./contextparcel/index.html" aria-label="Демо ContextParcel"><img src="./assets/archive/contextparcel.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Контекст ИИ</span></div><h3>ContextParcel</h3><p>Готовь выбранные файлы проекта для обсуждения с ИИ. Пример манифеста показывает, какие пути включены или пропущены, без вывода содержимого файлов.</p><div class="card-actions"><a class="primary" href="./contextparcel/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/contextparcel" aria-label="Исходный код ContextParcel">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/contextparcel/releases" aria-label="Релизы ContextParcel">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
         <article class="card" data-type="report" data-keywords="schemadelta schema delta sqlite sql базы данных схема схемы миграция таблица столбцы индекс сравнение database">
-          <a class="cover" href="./schemadelta/index.html" aria-label="Демо SchemaDelta"><img src="./assets/schemadelta.svg" alt="" width="1240" height="320"></a>
+          <a class="cover" href="./schemadelta/index.html" aria-label="Демо SchemaDelta"><img src="./assets/archive/schemadelta.jpg" alt="" width="1400" height="560"></a>
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Базы данных</span></div><h3>SchemaDelta</h3><p>Сравнивай структуру двух снимков SQLite, не читая пользовательские строки. Демо показывает различия в таблицах, столбцах и других элементах схемы.</p><div class="card-actions"><a class="primary" href="./schemadelta/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/schemadelta" aria-label="Исходный код SchemaDelta">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/schemadelta/releases" aria-label="Релизы SchemaDelta">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
       </div>
@@ -88,6 +91,6 @@
     </section>
     <section class="note" aria-labelledby="local-title"><div class="note-symbol" aria-hidden="true">↳</div><div><h2 id="local-title">Как использовать свои данные?</h2><p>TraceLens открывает локальные файлы прямо в браузере. AtlasForge показывает готовый пример атласа. Остальные семь страниц — интерактивные отчёты, уже созданные на синтетических примерах. Для анализа и упаковки собственных данных скачай код или релиз и запусти соответствующую локальную CLI. Загружать данные на сайт не требуется.</p></div></section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><div><span class="footer-brand">ONCILLA / NIGHT LAB</span><p>Открытые инструменты. Локальная работа.</p></div><a class="external-link" href="https://github.com/Oncillaa?tab=repositories">Все репозитории <span aria-hidden="true">↗</span></a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><div><span class="footer-brand">ONCILLA / DIGITAL ARCHIVE</span><p>Открытые инструменты. Локальная работа.</p></div><a class="external-link" href="https://github.com/Oncillaa?tab=repositories">Все репозитории <span aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>
