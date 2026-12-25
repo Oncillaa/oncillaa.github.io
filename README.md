@@ -1,5 +1,16 @@
 # Oncilla Night Lab — демонстрации
 
+## Флагманские приложения
+
+[Открыть Flagship Collection](https://oncillaa.github.io/flagships/) · [Скачать все три для ПК](https://github.com/Oncillaa/oncilla-agent-desk/releases/download/v1.0.0/Oncilla-Flagships-1.0.zip) (Node.js 20+).
+
+| Приложение | Назначение | Исходники |
+| --- | --- | --- |
+| [Agent Desk](https://oncillaa.github.io/flagships/agent-desk/) | Локальные задачи и ручная передача Codex/Claude; отдельный мост Ollama | [GitHub](https://github.com/Oncillaa/oncilla-agent-desk) |
+| [Motion](https://oncillaa.github.io/flagships/motion/) | Редактор анимаций, ключевые кадры, WebM/PNG | [GitHub](https://github.com/Oncillaa/oncilla-motion) |
+| [RepoGuard](https://oncillaa.github.io/flagships/repoguard/) | Локальный анализ выбранных файлов и отчёты | [GitHub](https://github.com/Oncillaa/oncilla-repoguard) |
+
+
 ## Мастерская приложений (15 инструментов)
 
 Все приложения открываются прямо в [веб-мастерской](https://oncillaa.github.io/apps/) без учётной записи или API-ключа.
