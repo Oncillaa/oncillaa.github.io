@@ -1,14 +1,30 @@
 (() => {
   'use strict';
-  const cards = Array.from(document.querySelectorAll('.card'));
-  const controls = Array.from(document.querySelectorAll('[data-filter]'));
+  const cards = [...document.querySelectorAll('.card')];
+  const controls = [...document.querySelectorAll('[data-filter]')];
   const search = document.querySelector('#search');
   const output = document.querySelector('#result-count');
   const empty = document.querySelector('#empty');
-  const reset = document.querySelector('#reset');
-  const validFilters = new Set(controls.map(button => button.dataset.filter));
-  let type = 'all';
+  const bridge = document.querySelector('#search-workshop');
+  const types = new Set(controls.map(button => button.dataset.filter));
   const normalize = value => String(value).trim().toLocaleLowerCase('ru').replace(/ё/g, 'е');
+  let type = 'all';
+  let timer;
+
+  // Fragments survive navigation and sharing without sending searches to the web server.
+  const key = '#catalog?';
+  function persist() {
+    clearTimeout(timer);
+    const params = new URLSearchParams();
+    if (search.value) params.set('q', search.value.slice(0, 120));
+    if (type !== 'all') params.set('type', type);
+    const hash = params.size ? key + params : location.hash.startsWith(key) ? '#catalog' : location.hash;
+    if (hash !== location.hash) {
+      const url = new URL(location.href);
+      url.hash = hash;
+      try { history.replaceState(history.state, '', url.href); } catch { /* Filters still work locally. */ }
+    }
+  }
   function update() {
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
     let visible = 0;
@@ -16,35 +32,64 @@
       const haystack = normalize(`${card.textContent} ${card.dataset.keywords || ''}`);
       const show = (type === 'all' || card.dataset.type === type) && terms.every(term => haystack.includes(term));
       card.hidden = !show;
-      if (show) visible += 1;
+      if (show) visible++;
     }
-    controls.forEach(button => {
+    for (const button of controls) {
       const active = button.dataset.filter === type;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
-    });
+    }
     output.textContent = `Показано ${visible} из ${cards.length}`;
     empty.hidden = visible !== 0;
+    if (bridge) {
+      const q = search.value.trim();
+      bridge.href = './apps/' + (q ? '#collection?' + new URLSearchParams({ q }) : '#collection');
+    }
+  }
+  function restore() {
+    clearTimeout(timer);
+    const params = new URLSearchParams(location.hash.startsWith(key) ? location.hash.slice(key.length) : '');
+    search.value = (params.get('q') || '').slice(0, 120);
+    const savedType = params.get('type');
+    type = types.has(savedType) ? savedType : 'all';
+    update();
+  }
+  function change() {
+    update();
+    clearTimeout(timer);
+    timer = setTimeout(persist, 160);
   }
   controls.forEach(button => button.addEventListener('click', () => {
-    if (!validFilters.has(button.dataset.filter)) return;
     type = button.dataset.filter;
     update();
+    persist();
   }));
-  search.addEventListener('input', update);
+  search.addEventListener('input', change);
   search.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && search.value) {
+    if (event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
       search.value = '';
       update();
+      persist();
     }
   });
-  reset.addEventListener('click', () => {
-    type = 'all'; search.value = ''; update(); search.focus();
+  document.querySelector('#reset').addEventListener('click', () => {
+    type = 'all';
+    search.value = '';
+    update();
+    persist();
+    search.focus();
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    if (event.target instanceof HTMLElement && (event.target.matches('input,textarea,select,button, [contenteditable]') || event.target.isContentEditable)) return;
-    event.preventDefault(); search.focus();
+    if (event.key !== '/' || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target instanceof HTMLElement && (event.target.matches('input,textarea,select,button') || event.target.isContentEditable)) return;
+    event.preventDefault();
+    search.focus();
   });
-  update();
+  // Flush a pending keystroke before following a real link; don't add one history entry per key.
+  document.addEventListener('click', event => { if (event.target.closest?.('a[href]')) persist(); }, true);
+  addEventListener('popstate', restore);
+  addEventListener('hashchange', restore);
+  addEventListener('pageshow', () => requestAnimationFrame(restore));
+  restore();
 })();

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111724">
+  <meta name="description" content="Local batch inspection of PNG, JPEG and WebP assets. Verify alpha, dimensions and export contact sheets.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>AssetInspector · Oncilla Lab</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="symbol-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-scope" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="M7 7h10v10H7z"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand">
+        <svg class="sign" viewBox="0 0 40 40" aria-hidden="true"><rect width="38" height="38" x="1" y="1" rx="8" fill="#192638" stroke="#597da8"/><path d="M9 15V9h6m10 0h6v6m0 10v6h-6m-10 0H9v-6" fill="none" stroke="#a9c7eb" stroke-width="2"/><path d="M16 16h8v8h-8z" fill="#8fb9ef"/><path d="M20 5V2m15 18h3M20 35v3M5 20H2" stroke="#6b93c4"/></svg>
+        <span><b>AssetInspector</b><small>ONCILLA LAB / 02</small></span>
+      </div>
+      <span class="local-note"><svg class="icon"><use href="#i-lock"></use></svg><span data-ru="На устройстве, без загрузки">On-device. No upload.</span></span>
+      <button id="lang" class="button lang-button" type="button" aria-label="Switch to Russian" lang="ru">RU</button>
+      <button id="demo" class="button secondary" type="button" data-ru="Демо">Demo</button>
+      <button id="add-files" class="button primary" type="button"><svg class="icon"><use href="#i-upload"></use></svg><span data-ru="Добавить">Add images</span></button>
+      <input id="files" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="statusdot"></span><span data-ru="ТЕХНИЧЕСКИЙ ПАСПОРТ АССЕТОВ">ASSET VALIDATION STATION</span></p>
+        <h1><span data-ru="Порядок в">Know every</span> <em data-ru="ассетах.">asset.</em></h1>
+        <p class="tagline" data-ru="Размеры, альфа-канал и границы контента. Проверь всю папку за один раз.">Dimensions, alpha states and content bounds. Inspect a whole batch in one pass.</p>
+      </div>
+      <div class="format-stamp"><span data-ru="ЛОКАЛЬНЫЕ ФОРМАТЫ">LOCAL FORMATS</span><strong>PNG / JPEG / WebP</strong><small data-ru="До 48 изображений">Up to 48 images</small></div>
+    </section>
+    <section class="stats" aria-label="Library summary" data-aria-ru="Сводка библиотеки">
+      <div class="stat"><span data-ru="Изображений">Assets indexed</span><strong id="metric-total">0</strong><small data-ru="В библиотеке">In library</small></div>
+      <div class="stat"><span data-ru="С прозрачностью">With alpha</span><strong id="metric-alpha">0</strong><small data-ru="Не полностью непрозрачные">Non-opaque pixels</small></div>
+      <div class="stat"><span data-ru="Размеры не 2ⁿ">NPOT dimensions</span><strong id="metric-npot">0</strong><small data-ru="Проверка текстур">Texture sizing check</small></div>
+      <div class="stat"><span data-ru="Объём исходников">Source files</span><strong id="metric-size">0 kB</strong><small data-ru="Размер файлов">Compressed file bytes</small></div>
+    </section>
+    <div id="status" role="status" class="notification" hidden></div>
+    <div class="workspace">
+      <section id="library-panel" class="panel library" aria-labelledby="library-title">
+        <div class="panel-heading">
+          <div class="label-group"><span class="section-number">01</span><h2 id="library-title" data-ru="Библиотека">Library</h2><output id="visible-count" class="count">0</output></div>
+          <div class="small-actions"><button id="remove-all" class="button quiet" type="button" data-ru="Очистить всё">Clear all</button></div>
+        </div>
+        <div class="filters">
+          <label class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="query" type="search" placeholder="Filename or tag" data-placeholder-ru="Имя или тег" aria-label="Search filename or tag" data-aria-ru="Поиск по имени или тегу"></label>
+          <select id="format" aria-label="Filter by format" data-aria-ru="Формат">
+            <option value="all" data-ru="Все форматы">All formats</option><option>PNG</option><option>JPEG</option><option>WebP</option>
+          </select>
+          <select id="alpha" aria-label="Filter by alpha" data-aria-ru="Альфа-канал">
+            <option value="all" data-ru="Любая альфа">Any alpha</option><option value="any" data-ru="С прозрачностью">Non-opaque</option><option value="opaque" data-ru="Непрозрачный">Opaque</option><option value="cutout" data-ru="Бинарная">Binary</option><option value="translucent" data-ru="Полупрозрачный">Partial alpha</option><option value="transparent" data-ru="Пустой">Transparent</option>
+          </select>
+          <select id="geometry" aria-label="Filter by geometry" data-aria-ru="Размеры">
+            <option value="all" data-ru="Все размеры">Any size</option><option value="pot" data-ru="Степени 2">Power of two</option><option value="npot">NPOT</option>
+          </select>
+          <select id="tag-filter" aria-label="Filter by tag" data-aria-ru="Фильтр по тегу"></select>
+        </div>
+        <div class="list-controls">
+          <output id="selection-total" class="list-note">0 selected</output>
+          <button type="button" id="select-visible" class="button quiet" data-ru="Выбрать видимые">Select visible</button>
+          <button type="button" id="unselect-all" class="button quiet" data-ru="Снять выбор">Deselect</button>
+        </div>
+        <div class="list-labels" aria-hidden="true">
+          <span></span><span data-ru="ФАЙЛ">FILE</span><span data-ru="РАЗМЕРЫ">SIZE</span><span data-ru="АЛЬФА">ALPHA</span><span data-ru="ТЕГ">TAG</span>
+        </div>
+        <div id="asset-list" class="asset-list" aria-label="Assets" data-aria-ru="Ассеты"></div>
+        <div class="list-foot" data-ru="Перетащи PNG, JPEG или WebP сюда. Из исходников остаются только миниатюры и результаты анализа.">Drop PNG, JPEG or WebP here. Only thumbnails and analysis results stay in the tab.</div>
+        <div id="drop-overlay" aria-hidden="true"><span data-ru="Перетащи изображения сюда">Drop images here</span></div>
+      </section>
+      <section class="panel details" aria-labelledby="details-title">
+        <div class="panel-heading"><div class="label-group"><span class="section-number">02</span><h2 id="details-title" data-ru="Инспектор">Inspector</h2></div><div class="detail-tools"><button id="back-library" class="button quiet" type="button" data-ru="К списку ↑">Library ↑</button><output id="detail-id">—</output></div></div>
+        <div id="empty-detail" class="empty" data-ru="Открой изображение из списка.">Open an asset from the list.</div>
+        <div id="detail-body" hidden>
+          <div class="detail-title"><h3 id="detail-name"></h3><span id="detail-format"></span></div>
+          <div id="preview-stage" class="preview-stage">
+            <div id="detail-image" class="checks"><canvas id="detail-preview" aria-hidden="true"></canvas><div id="detail-bounds"></div></div>
+            <div id="preview-empty" data-ru="Без видимых пикселей" hidden>No visible pixels</div>
+          </div>
+          <label class="bounds-toggle"><input type="checkbox" id="show-bounds" checked><svg class="icon"><use href="#i-scope"></use></svg><span data-ru="Границы контента">Content bounds</span></label>
+          <dl class="facts">
+            <div><dt data-ru="Размер">Dimensions</dt><dd id="detail-size"></dd></div>
+            <div><dt data-ru="Файл">Source file</dt><dd id="detail-bytes"></dd></div>
+            <div><dt data-ru="Степени 2">Power of two</dt><dd id="detail-pot"></dd></div>
+            <div><dt data-ru="Альфа">Alpha</dt><dd id="detail-alpha"></dd></div>
+            <div><dt data-ru="Видимая площадь">Visible area</dt><dd id="detail-coverage"></dd></div>
+            <div><dt data-ru="По краям">Touches edge</dt><dd id="detail-edge"></dd></div>
+            <div class="full"><dt data-ru="Область контента: x, y / w, h">Content bounds: x, y / w, h</dt><dd id="detail-box"></dd></div>
+          </dl>
+          <div id="alpha-bar" class="alpha-bar" aria-hidden="true"><span id="bar-opaque"></span><span id="bar-partial"></span><span id="bar-zero"></span></div>
+          <div class="alpha-key"><span data-ru="Непрозрачные">Opaque</span><span data-ru="Частичные">Partial</span><span data-ru="Прозрачные">Clear</span></div>
+          <form id="tag-form">
+            <label for="tag" data-ru="Тег файла">Asset tag</label>
+            <div class="tag-actions"><input id="tag" type="text" maxlength="36" placeholder="UI, Sprite, Review…" data-placeholder-ru="UI, спрайт, проверить…"><button class="button secondary" type="submit" data-ru="Сохранить">Save</button></div>
+          </form>
+          <div class="detail-foot"><button id="remove" class="button quiet" type="button"><svg class="icon"><use href="#i-clear"></use></svg><span data-ru="Убрать из списка">Remove from library</span></button></div>
+        </div>
+      </section>
+    </div>
+    <section class="export-bar" aria-labelledby="export-title">
+      <div><h2 id="export-title" data-ru="Экспорт выбранного">Export selection</h2><p id="export-note" role="status"></p></div>
+      <div class="export-actions"><button id="export-json" class="button secondary" type="button"><svg class="icon"><use href="#i-down"></use></svg><span data-ru="Отчёт JSON">Report JSON</span></button><button id="export-sheet" class="button primary" type="button"><svg class="icon"><use href="#i-down"></use></svg><span data-ru="Лист PNG">Contact sheet PNG</span></button></div>
+    </section>
+    <footer><span>ONCILLA LAB / ASSETINSPECTOR</span><span data-ru="Только локальная обработка. Исходники не сохраняются.">Local analysis only. Originals are not stored.</span><button id="offline" class="button quiet" type="button">Save offline</button></footer>
+    <noscript><p class="notification" data-ru="Для локального анализа нужен JavaScript.">JavaScript is required for local image analysis.</p></noscript>
+  </main>
+</body>
+</html>

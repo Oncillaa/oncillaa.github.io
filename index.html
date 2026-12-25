@@ -43,7 +43,7 @@
           <button type="button" class="filter" data-filter="interface" aria-pressed="false">Интерфейсы</button>
           <button type="button" class="filter" data-filter="report" aria-pressed="false">HTML-отчёты</button>
         </div>
-        <div class="search-wrap"><label class="visually-hidden" for="search">Поиск проектов</label><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Поиск по названию или функции"><kbd aria-hidden="true">/</kbd></div>
+        <div class="search-wrap"><label class="visually-hidden" for="search">Поиск проектов</label><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" maxlength="120" autocomplete="off" placeholder="Поиск по названию или функции"><kbd aria-hidden="true">/</kbd></div>
       </div>
       <div class="count-line"><span id="result-count" role="status" aria-live="polite" aria-atomic="true">Показано 9 из 9</span><span class="count-note">Отчёты используют синтетические данные</span></div>
       <div class="grid" id="projects">
@@ -84,7 +84,7 @@
           <div class="card-body"><div class="card-tags"><span class="tag">HTML-отчёт</span><span class="category">Базы данных</span></div><h3>SchemaDelta</h3><p>Сравнивай структуру двух снимков SQLite, не читая пользовательские строки. Демо показывает различия в таблицах, столбцах и других элементах схемы.</p><div class="card-actions"><a class="primary" href="./schemadelta/index.html">Открыть отчёт <span aria-hidden="true">→</span></a><a href="https://github.com/Oncillaa/schemadelta" aria-label="Исходный код SchemaDelta">Код <span aria-hidden="true">↗</span></a><a href="https://github.com/Oncillaa/schemadelta/releases" aria-label="Релизы SchemaDelta">Релизы <span aria-hidden="true">↗</span></a></div></div>
         </article>
       </div>
-      <div id="empty" class="empty" hidden><span class="eyebrow">НЕТ РЕЗУЛЬТАТОВ</span><h3>Ничего не найдено</h3><p>Попробуй другой запрос или сбрось фильтры.</p><button class="primary" id="reset" type="button">Сбросить фильтры</button></div>
+      <div id="empty" class="empty" hidden><span class="eyebrow">НЕТ РЕЗУЛЬТАТОВ</span><h3>Ничего не найдено</h3><p>Здесь собраны инженерные демо. Ещё приложения есть в Мастерской.</p><div class="empty-actions"><a class="primary" id="search-workshop" href="./apps/">Искать в Мастерской <span aria-hidden="true">→</span></a><button class="primary empty-reset" id="reset" type="button">Сбросить фильтры</button></div></div>
     </section>
     <section class="note" aria-labelledby="local-title"><div class="note-symbol" aria-hidden="true">↳</div><div><h2 id="local-title">Как использовать свои данные?</h2><p>TraceLens открывает локальные файлы прямо в браузере. AtlasForge показывает готовый пример атласа. Остальные семь страниц — интерактивные отчёты, уже созданные на синтетических примерах. Для анализа и упаковки собственных данных скачай код или релиз и запусти соответствующую локальную CLI. Загружать данные на сайт не требуется.</p></div></section>
   </main>

@@ -159,3 +159,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 /* Workshop collection navigation */
 .catalog-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.catalog-nav .workshop-link{background:#152a42;color:#b9dafb;border:1px solid #47749b}.catalog-nav .workshop-link:hover{background:#1d3c5a;color:#fff}.catalog-nav a:focus-visible{outline:2px solid #a9d8ff;outline-offset:3px}
+
+.empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.empty-actions .empty-reset { background: transparent; color: var(--muted); }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17202b"><meta name="description" content="Локальный конструктор макетов форм: редактор полей, проверка, JSON и автономный HTML. Без сбора данных.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FormForge Studio · Конструктор форм</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script defer type="module" src="./src/app.mjs"></script>
+</head><body>
+<a class="skip" href="#workspace" data-t="skip">К макету формы</a>
+<header><div class="topbar"><div class="brand"><div class="brand-mark"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#brand"></use></svg></div><span class="brand-name">FormForge</span><span class="studio">STUDIO</span></div>
+<div class="top-actions"><span class="local"><i></i><span data-t="local">Локально</span></span><button type="button" class="lang" id="lang" aria-label="English interface" title="English interface">EN</button><button type="button" class="icon" id="help" data-label="help"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#help"></use></svg></button><div class="divider"></div><button type="button" class="btn" id="import"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#upload"></use></svg><span data-t="import">Импорт</span></button><button type="button" class="btn primary" id="export"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#download"></use></svg><span data-t="export">Экспорт</span></button></div></div></header>
+<main class="shell">
+<div class="headline"><div><p class="eyebrow"><span class="brand-line"></span> ONCILLA LAB / FORM SYSTEMS</p><h1 data-t="title">Конструктор<span></span></h1><p class="intro" data-t="subtitle">Проектируйте форму, прежде чем собирать ответы.</p></div><div class="project-meta"><span data-t="workspaceFile">РАБОЧИЙ ПРОЕКТ</span><b><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#folder"></use></svg> <span id="project-name">project-brief.json</span></b><small id="save-status"></small></div></div>
+<nav id="mobile-nav" aria-label="Навигация редактора">
+ <button type="button" data-jump="preview-panel"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#wide"></use></svg><span data-t="canvas">Макет формы</span></button>
+ <button type="button" data-jump="structure-panel"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#layers"></use></svg><span data-t="structure">Структура</span></button>
+ <button type="button" data-jump="inspector-panel"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#gear"></use></svg><span data-t="properties">Свойства</span></button>
+</nav><section class="desk" id="workspace">
+<aside id="structure-panel" class="left-panel panel" aria-labelledby="structure-title">
+ <div class="panel-top"><span class="panel-no">01 /</span><h2 id="structure-title" data-t="structure">Структура</h2><span id="field-count" class="chip">05</span><button type="button" class="icon small" id="new" data-label="newProject"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#plus"></use></svg></button></div>
+ <div class="tree-head"><span data-t="fields">ПОЛЯ ФОРМЫ</span><span id="tree-count">05 ITEMS</span></div>
+ <div id="field-list" role="list"></div>
+ <div class="reorder"><button type="button" class="micro" id="up" data-label="moveUp"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#up"></use></svg></button><button type="button" class="micro" id="down" data-label="moveDown"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#down"></use></svg></button><button type="button" class="micro" id="duplicate" data-label="duplicate"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#copy"></use></svg></button><button type="button" class="micro danger" id="remove" data-label="remove"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#trash"></use></svg></button></div>
+ <section class="library"><div class="tree-head"><span data-t="componentTitle">ДОБАВИТЬ ПОЛЕ</span><span>09</span></div><div id="library" class="library-grid"></div></section>
+ <div class="history"><div><button type="button" class="icon small" id="undo" data-label="undo" disabled><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#undo"></use></svg></button><button type="button" class="icon small" id="redo" data-label="redo" disabled><svg aria-hidden="true" class="ic flip"><use href="./assets/icons.svg#undo"></use></svg></button></div><span data-t="history">История изменений</span></div>
+</aside>
+<section id="preview-panel" class="panel canvas-panel" aria-label="Предпросмотр формы">
+ <div class="panel-top"><span class="panel-no">02 /</span><h2 data-t="canvas">Макет формы</h2><span class="live"><i></i> LIVE</span><div class="device-tools"><button type="button" id="wide" class="icon small" aria-pressed="true" data-label="wide"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#wide"></use></svg></button><button type="button" id="phone" class="icon small" aria-pressed="false" data-label="phone"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#phone"></use></svg></button></div></div>
+ <div class="mat"><div class="mat-inner"><div class="paper-top"><span>FORM / 001</span><span id="paper-width">LAYOUT</span></div><div id="preview"></div></div></div>
+ <div class="canvas-foot"><span data-t="previewNote">Интерактивная проверка · без отправки</span><span id="form-size"></span></div>
+</section>
+<aside id="inspector-panel" class="panel inspector" aria-labelledby="properties-title">
+ <div class="panel-top"><span class="panel-no">03 /</span><h2 id="properties-title" data-t="properties">Свойства</h2></div>
+ <div class="tabs" role="tablist"><button role="tab" id="field-tab" aria-controls="inspector-body" aria-selected="true" data-t="fieldTab">Поле</button><button role="tab" id="form-tab" aria-controls="inspector-body" aria-selected="false" data-t="formTab">Форма</button></div>
+ <div id="inspector-body" role="tabpanel"></div><div class="inspector-bottom"><p id="inspector-error" class="error" role="alert" hidden></p><button id="apply" type="button" class="btn apply"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#check"></use></svg><span data-t="apply">Применить правки</span></button><button id="discard" type="button" class="text-btn" data-t="discard" hidden>Отменить ввод</button></div>
+ <div class="inspector-foot"><span class="tiny-tag">FF / V1</span><span data-t="privacyTag">Только в этой вкладке</span></div>
+</aside>
+</section>
+<footer><span class="footer-brand">ONCILLA / FORMFORGE</span><span data-t="footer">Без бэкенда · никакие ответы не сохраняются</span><span id="bottom-stats" class="stats"></span></footer>
+</main>
+<input type="file" id="project-file" accept=".json,application/json" hidden>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button class="icon" type="button" id="close" data-label="close"><svg aria-hidden="true" class="ic"><use href="./assets/icons.svg#cross"></use></svg></button></div><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><noscript>Для редактора нужен JavaScript. Файлы обрабатываются локально на устройстве.</noscript>
+</body></html>

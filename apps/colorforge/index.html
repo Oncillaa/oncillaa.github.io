@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111619" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Extract a local image palette, test contrast, and export named CSS tokens."
+    />
+    <title>ColorForge · Palette studio</title>
+    <link rel="icon" type="image/svg+xml" href="./docs/mark.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="maker">
+          <img src="./docs/mark.svg" height="27" width="27" alt="" /><b
+            >Oncilla</b
+          ><i>/</i><span data-i="studio">Color workshop</span>
+        </div>
+        <div class="top-tools">
+          <span class="local"><i></i><span data-i="local">On-device</span></span
+          ><button
+            id="lang"
+            type="button"
+            class="micro"
+            title="Русский / English"
+          >
+            RU
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            <i></i
+            ><span data-i="eyebrow">VISUAL TOOLS / CHROMATIC STUDIES</span>
+          </div>
+          <h1>ColorForge<span>.</span></h1>
+          <p data-i="tagline">From one image to a palette you can ship.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn muted" id="library" type="button" data-i="library">
+            Saved palettes</button
+          ><button
+            class="btn accent"
+            id="import-image"
+            type="button"
+            data-i="open"
+          >
+            ＋ Open image
+          </button>
+        </div>
+      </section>
+      <div class="studio-grid">
+        <section class="source pane">
+          <div class="pane-head">
+            <span class="label"
+              ><b>01</b><span data-i="source">IMAGE SOURCE</span></span
+            ><button type="button" id="demo" class="mini" data-i="demo">
+              Load demo
+            </button>
+          </div>
+          <div class="image-area" id="image-area">
+            <div id="image-frame">
+              <canvas
+                id="photo"
+                width="1000"
+                height="510"
+                tabindex="0"
+                aria-label="Image sampler"
+              ></canvas
+              ><span id="cross" aria-hidden="true"></span>
+            </div>
+            <div id="no-image" hidden>
+              <span>◩</span><strong data-i="tokensOnly">Palette only</strong
+              ><small data-i="noImageHint"
+                >Images are never included in saved palettes.</small
+              >
+            </div>
+            <div class="image-tag" id="image-tag">DEMO / 01</div>
+          </div>
+          <div class="source-meta">
+            <div>
+              <strong id="source-name"></strong><small id="source-meta"></small>
+            </div>
+            <button type="button" id="pick-read" class="readout">
+              <i id="pixel-color"></i><span id="pixel-code"></span>
+            </button>
+          </div>
+          <div class="source-hint" data-i="sampleHint">
+            Click a pixel to sample it. Arrow keys move the probe; Enter applies
+            the color.
+          </div>
+        </section>
+        <section class="proof pane">
+          <div class="pane-head">
+            <span class="label"
+              ><b>02</b><span data-i="proof">CONTRAST PROOF</span></span
+            ><button class="mini" id="best" type="button" data-i="best">
+              Best pair ↗
+            </button>
+          </div>
+          <div class="proof-body">
+            <div class="sample-type" id="specimen">
+              <span class="specimen-label" data-i="specimen"
+                >TYPE SPECIMEN / 01</span
+              ><strong>Aa <i>08</i></strong
+              ><span id="specimen-caption" data-i="proofSample"
+                >Field notes, set in two colors.</span
+              >
+            </div>
+            <div class="pair">
+              <div class="pair-block">
+                <button
+                  type="button"
+                  id="ink-active"
+                  class="slot active"
+                  aria-pressed="true"
+                  data-i="ink"
+                >
+                  Ink
+                </button>
+                <div class="hexline">
+                  <input
+                    type="color"
+                    id="ink-pick"
+                    aria-label="Ink color"
+                  /><input
+                    id="ink-hex"
+                    type="text"
+                    maxlength="7"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="Ink HEX"
+                  />
+                </div>
+              </div>
+              <button
+                type="button"
+                id="swap"
+                class="swap"
+                aria-label="Swap ink and paper"
+              >
+                ⇄
+              </button>
+              <div class="pair-block">
+                <button
+                  type="button"
+                  id="paper-active"
+                  class="slot"
+                  aria-pressed="false"
+                  data-i="paper"
+                >
+                  Paper
+                </button>
+                <div class="hexline">
+                  <input
+                    type="color"
+                    id="paper-pick"
+                    aria-label="Paper color"
+                  /><input
+                    id="paper-hex"
+                    type="text"
+                    maxlength="7"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="Paper HEX"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="ratio-line">
+              <div>
+                <span class="cap" data-i="ratio">CONTRAST RATIO</span
+                ><output id="ratio">—</output>
+              </div>
+              <div id="grades" class="grades"></div>
+            </div>
+            <small class="proof-note" data-i="note"
+              >WCAG 2.2 · opaque sRGB text pair only</small
+            >
+            <details id="suggestions" open>
+              <summary data-i="alternatives">Alternative pairs</summary>
+              <div id="pair-options"></div>
+            </details>
+          </div>
+        </section>
+      </div>
+      <section class="palette pane">
+        <div class="pane-head">
+          <span class="label"
+            ><b>03</b><span data-i="palette">PALETTE STRIP</span></span
+          >
+          <div class="pal-controls">
+            <select id="mode" aria-label="Extraction mode">
+              <option value="balanced" data-i="balanced">Balanced</option>
+              <option value="area" data-i="area">By area</option></select
+            ><label for="count" data-i="target">Target colors</label
+            ><select id="count">
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option selected>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+            </select>
+          </div>
+        </div>
+        <div class="pal-title">
+          <div>
+            <span class="cap" data-i="indexed">CHROMATIC INDEX</span>
+            <div>
+              <h2 id="palette-name"></h2>
+              <button
+                type="button"
+                class="pencil"
+                id="rename"
+                aria-label="Rename palette"
+              >
+                ✎
+              </button>
+            </div>
+          </div>
+          <span class="pal-total" id="pal-total"></span>
+        </div>
+        <div id="strip" class="strip"></div>
+        <div class="role-foot">
+          <div class="filters" id="filters"></div>
+          <span id="pal-hint" class="pal-hint"></span>
+        </div>
+        <div id="token-list" class="token-list"></div>
+        <div class="export-bar">
+          <span class="save-state" id="save-state"></span>
+          <div>
+            <button type="button" class="btn small" id="save" data-i="save">
+              Save palette</button
+            ><button type="button" class="btn small" id="css" data-i="css">
+              Export CSS ↗
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>ONCILLA <i>/</i> VISUAL TOOLS</span><span>CF—01 <i>/</i> sRGB</span>
+    </footer>
+    <input
+      id="file"
+      type="file"
+      hidden
+      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+    /><input
+      id="json-file"
+      type="file"
+      hidden
+      accept=".json,application/json"
+    />
+    <div class="toast" id="toast" role="status" hidden></div>
+    <dialog id="dialog">
+      <form id="dialog-form">
+        <div class="kicker"><i></i>COLORFORGE / STUDIO</div>
+        <h2 id="dialog-title"></h2>
+        <div id="dialog-body"></div>
+        <p role="alert" class="error" id="dialog-error"></p>
+        <div class="dialog-actions">
+          <button id="cancel" class="btn" type="button" data-i="close">
+            Close</button
+          ><button id="confirm" class="btn accent" type="submit" data-i="apply">
+            Apply
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

@@ -78,3 +78,8 @@ footer i {font-style:normal;padding:0 6px}
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}header nav{height:56px}.brand{font-size:16px}.brand img{width:27px;height:27px}.back{font-size:11px;padding:7px 8px}.hero{padding:27px 0 23px;display:block}.hero-art{display:none}.eyebrow{font-size:9px}.hero h1{font-size:clamp(45px,11vw,61px);margin:10px 0}.dek{font-size:14px;line-height:1.5}.divider{gap:9px}.controls{margin:12px 0 15px;display:flex;align-items:stretch;flex-direction:column;gap:7px}.search{width:100%;min-height:39px}.filters{gap:1px}.filters button{min-height:36px;font-size:13px;padding:5px 9px}.grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}.illustration{height:105px}.illustration img{width:225%;right:7%;transform:translateY(-48%)}.cardbody{padding:14px}.card h2{font-size:25px;margin:8px 0 3px}.desc{margin:7px 0 11px}.links{margin-top:7px}footer{font-size:8px}.code{top:9px;left:9px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .out-arrow{display:inline-block;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;position:relative;margin:0 1px 1px 3px}.out-arrow:after{content:'';position:absolute;right:0;top:0;width:8px;height:1px;background:currentColor;transform:rotate(-45deg);transform-origin:right center}
+
+.empty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 13px; }
+.empty-actions button { margin: 0; min-height: 44px; }
+.empty-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: 14px; }
+.empty-actions a:hover { text-decoration: underline; }
