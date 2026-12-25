@@ -24,38 +24,27 @@
  mq.addEventListener('change',connect);connect();
 })();
 
-/* Subtle 2D rain only; never transform the city image or intercept scroll. */
+/* Visible, seamless 2D rain loop; original city image never transforms. */
 (()=>{
  'use strict';
- const stage=document.querySelector('.rain-stage'),canvas=stage?.querySelector('.rain-canvas'),toggle=stage?.querySelector('.rain-toggle');
- if(!stage||!canvas||!toggle)return;
- const ctx=canvas.getContext('2d');if(!ctx)return;
+ const stage=document.querySelector('.rain-stage'),layer=stage?.querySelector('.rain-canvas'),toggle=stage?.querySelector('.rain-toggle');
+ if(!stage||!layer||!toggle)return;
+ // Move the decorative surface above the photo's dark gradient but beneath the content.
+ stage.append(layer);
+ const caption=toggle.parentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let frame=0,last=0,w=0,h=0,drops=[],onScreen=true,paused=false;
- const random=(a,b)=>a+Math.random()*(b-a);
- const fresh=(d={},initial=false)=>Object.assign(d,{x:random(-35,w+40),y:initial?random(-h,h):random(-45,-7),len:random(9,25),speed:random(5,12),alpha:random(.06,.22)});
- function size(){
-  const box=stage.getBoundingClientRect();w=box.width;h=box.height;
-  if(!w||!h)return;
-  const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.max(12,Math.min(65,Math.round(w/20)))},()=>fresh({},true));
- }
- function tick(t){
-  frame=0;if(paused||reduced.matches||document.hidden||!onScreen){last=0;return}
-  if(!last||t-last>=30){
-   const dt=last?Math.min(2.4,(t-last)/33):1;last=t;ctx.clearRect(0,0,w,h);ctx.lineWidth=.75;
-   for(const d of drops){d.x-=d.speed*.065*dt;d.y+=d.speed*dt;if(d.y>h+35||d.x<-45)fresh(d);ctx.strokeStyle='rgba(188,215,231,'+d.alpha+')';ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.len*.065,d.y+d.len);ctx.stroke()}
-  }
-  frame=requestAnimationFrame(tick);
- }
+ let onScreen=true,paused=false;
  function sync(){
-  const enabled=!reduced.matches;
-  toggle.hidden=!enabled;toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Включить дождь':'Пауза дождя';
-  if(!enabled||paused||document.hidden||!onScreen){if(frame)cancelAnimationFrame(frame);frame=0;last=0;ctx.clearRect(0,0,w,h);return}
-  if(!frame){last=0;frame=requestAnimationFrame(tick)}
+  toggle.hidden=reduced.matches;
+  toggle.setAttribute('aria-pressed',String(paused));
+  toggle.textContent=paused?'Включить дождь':'Пауза дождя';
+  const active=!paused&&!reduced.matches&&!document.hidden;
+  document.body.classList.toggle('rain-playing',active);
+  document.body.classList.toggle('rain-below',!onScreen&&!reduced.matches);
+  const toggleHost=onScreen?caption:document.body;if(toggle.parentElement!==toggleHost)toggleHost.append(toggle);
+  stage.classList.toggle('rain-playing',active&&onScreen);
  }
  toggle.addEventListener('click',()=>{paused=!paused;sync()});
- if('ResizeObserver' in window)new ResizeObserver(()=>{size();sync()}).observe(stage);else addEventListener('resize',()=>{size();sync()},{passive:true});
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;sync()},{threshold:0}).observe(stage);
- document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);size();sync();
+ document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);sync();
 })();

@@ -340,3 +340,21 @@ body.pavilion{background:var(--p-bg);font:15px/1.62 system-ui,-apple-system,"Seg
 @media(max-width:1050px){.pavilion.archive-apps .hero .rain-collection .intro{padding-left:25px;padding-right:8px}}
 @media(max-width:820px){.rain-collection{padding-top:0;padding-bottom:65px}.pavilion.archive-apps .hero .rain-collection .intro{padding:25px 4px 0}.pavilion .rain-collection .archive-hero-art img{aspect-ratio:auto}}
 @media(max-width:360px){.pavilion.archive-apps .hero .rain-collection .intro{padding-inline:1px}}
+
+/* Seamless 2.4 s local alpha animation; no image transform or continuous JS drawing. */
+.rain-stage .rain-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;background:none}
+.rain-stage.rain-playing .rain-canvas{background-image:url("./pavilion-assets/rainline-loop.webp");background-size:360px 240px;background-repeat:repeat;background-position:center}
+@media(prefers-reduced-motion:reduce){.rain-stage .rain-canvas{background-image:none!important}}
+
+/* Ambient city and rain persist while scrolling; cards keep opaque original proof art. */
+body.pavilion{isolation:isolate;position:relative;background:#0b1017}
+body.pavilion::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,#09121bc7,#080e16df),url("./pavilion-assets/rainline-hero.jpg") center center/cover no-repeat}
+body.pavilion::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;opacity:.85}
+body.pavilion.rain-playing::after{background-image:url("./pavilion-assets/rainline-loop.webp");background-size:360px 240px;background-position:center;background-repeat:repeat}
+.pavilion :is(.volume-entry,.filters,.controls,.card,.note,.empty,.bottom,.flagship-plate,.offline-strip){background:rgba(17,27,36,.88)}
+.pavilion :is(.top,.header,header:has(nav.wrap)){background:#0d141ce8}
+.pavilion .rain-stage{background:#0c1118}
+.pavilion .rain-below .rain-toggle,body.pavilion.rain-below .rain-toggle{position:fixed;right:14px;bottom:14px;z-index:99;box-shadow:0 2px 10px #0008}
+@media(prefers-reduced-motion:reduce){body.pavilion::after{background-image:none!important}}
+
+body.pavilion>.rain-toggle{position:fixed;right:14px;bottom:14px;z-index:99;box-shadow:0 2px 10px #0008}
