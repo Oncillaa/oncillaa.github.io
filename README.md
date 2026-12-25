@@ -1,5 +1,31 @@
 # Oncilla Night Lab — демонстрации
 
+## Мастерская приложений (15 инструментов)
+
+Все приложения открываются прямо в [веб-мастерской](https://oncillaa.github.io/apps/) без учётной записи или API-ключа.
+**[Готовые ZIP и полный исходный комплект](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)**: автономные HTML без Node.js, расширенная локальная мастерская и исходники.
+
+| Приложение | Назначение |
+| --- | --- |
+| [PatchDeck](https://oncillaa.github.io/apps/patchdeck/) | Ревью изменений Git |
+| [SchemaCanvas](https://oncillaa.github.io/apps/schemacanvas/) | Схемы SQLite |
+| [ClipForge Studio](https://oncillaa.github.io/apps/clipforge-studio/) | Редактирование SRT/VTT |
+| [SpriteWorkbench](https://oncillaa.github.io/apps/spriteworkbench/) | Нарезка и анимация спрайтов |
+| [RowScope](https://oncillaa.github.io/apps/rowscope/) | Просмотр и анализ CSV |
+| [ScheduleForge](https://oncillaa.github.io/apps/scheduleforge/) | Расписание и .ics |
+| [JsonVista](https://oncillaa.github.io/apps/jsonvista/) | Просмотр и сравнение JSON |
+| [ColorForge](https://oncillaa.github.io/apps/colorforge/) | Мастерская цвета |
+| [FormForge Studio](https://oncillaa.github.io/apps/formforge-studio/) | Конструктор форм |
+| [Workflow Sketch](https://oncillaa.github.io/apps/workflow-sketch/) | Редактор блок-схем |
+| [AssetInspector](https://oncillaa.github.io/apps/assetinspector/) | Проверка игровых ассетов |
+| [NoteWeave](https://oncillaa.github.io/apps/noteweave/) | Локальные заметки |
+| [TileForge](https://oncillaa.github.io/apps/tileforge/) | Редактор пиксельных карт |
+| [FrameProof](https://oncillaa.github.io/apps/frameproof/) | Разметка скриншотов |
+| [CardPress](https://oncillaa.github.io/apps/cardpress/) | Карточки для повторения |
+
+Прежние девять демонстраций по-прежнему доступны на главной странице.
+
+
 Статическая витрина девяти открытых проектов Oncilla. В каталоге есть поиск, фильтры по формату демонстрации, ссылки на исходники и релизы. Все обложки хранятся локально. Интернет нужен только для загрузки страницы GitHub Pages и перехода по внешним ссылкам на GitHub; демонстрации не используют внешние библиотеки, аналитику, формы отправки или API.
 
 ## Что именно открывается

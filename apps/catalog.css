@@ -86,3 +86,5 @@ footer i {font-style:normal;padding:0 6px}
 
 /* A verified downloadable route for users who prefer offline desktop use. */
 .offline-strip{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 34px;padding:20px 24px;border:1px solid #3b5674;background:linear-gradient(100deg,#152235,#111b29);border-radius:7px}.offline-strip .eyebrow{margin:0 0 6px;font-size:10px}.offline-strip h2{margin:0 0 7px;font-size:24px;line-height:1.15;letter-spacing:-.03em}.offline-strip p:last-child{margin:0;font-size:13px;color:#b1c1d3;line-height:1.5}.offline-strip .offline-link{min-width:220px;flex-shrink:0;margin:0}.offline-strip .offline-link:hover{background:#345276}@media(max-width:650px){.offline-strip{align-items:stretch;flex-direction:column;gap:12px;padding:15px;margin-bottom:22px}.offline-strip h2{font-size:21px}.offline-strip .offline-link{min-width:0;width:100%}}
+
+.offline-strip .offline-choices{display:flex;flex-direction:column;gap:8px;min-width:255px}.offline-strip .secondary-download{background:#1b2b40}.offline-strip .secondary-download:hover{background:#2b4664}@media(max-width:650px){.offline-strip .offline-choices{min-width:0;width:100%}}
