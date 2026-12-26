@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark; font: 14px/1.45 system-ui,'Segoe UI',sans-serif;
-  --bg:#0d111a; --head:#111724; --panel:#151e2a; --muted:#a2b3c9; --subtle:#8194ad; --text:#edf3fb;
-  --line:#2c3c51; --border:#394e68; --accent:#9dc8fb; --blue:#a8cdfb;
+  --bg: #0a1119; --head: #162632; --panel: #0f1923; --muted: #bbcbd1; --subtle: #94a9b5; --text: #edf4f5;
+  --line: #344d59; --border: #344d59; --accent: #a4d6e0; --blue: #a4d6e0;
   --mono: 'SFMono-Regular',Consolas,'Liberation Mono',monospace;
   color:var(--text); background:var(--bg);
 }
@@ -199,3 +199,38 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding
 #back-library{display:none;min-height:33px;padding:4px 7px;font-size:11px}
 #offline{font:10px/1.5 var(--mono);letter-spacing:.03em;min-height:30px;padding:3px 6px;margin:-6px 0}
 @media(max-width:700px){#back-library{display:inline-flex}.asset-list{max-height:clamp(300px,52vh,460px)}footer{align-items:center}#offline{margin:0}}
+
+/* ONCILLA / Night Lab. Keep both layers in the viewport during scroll. */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  html::before, html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+  }
+  html::before {
+    background:
+      linear-gradient(90deg, rgba(7, 13, 21, .87), rgba(7, 13, 21, .44)),
+      linear-gradient(0deg, rgba(5, 11, 18, .64), rgba(7, 13, 21, .03) 80%),
+      url("assets/rainline-hero.jpg") center / cover no-repeat;
+  }
+  html::after {
+    z-index: -1;
+    opacity: .94;
+    background: url("assets/rainline-loop.webp") center / 360px 240px repeat;
+  }
+  .mast {
+    background: rgba(9, 17, 26, .91);
+    border-color: rgba(158, 194, 212, .24);
+  }
+  .brand, .maker { color: #edf4f5; }
+  .brand small, .eyebrow { color: #a4d6e0; letter-spacing: .11em; }
+  .brand b, .brand strong, .brand h1 { letter-spacing: -.035em; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html::after { display: none; }
+}

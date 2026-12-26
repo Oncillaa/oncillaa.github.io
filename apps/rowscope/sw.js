@@ -1,10 +1,10 @@
 // Cache only the versioned static app shell. CSV inputs stay in tab memory.
 const base = new URL('./', self.location.href);
 const namespace = `rowscope@${base.pathname}:`;
-const version = namespace + '0.1.0-r2';
+const version = namespace + '0.1.0-r2-night-lab';
 const index = new URL('index.html', base).href;
 const staticUrls = new Set([
-  'index.html', 'src/style.css', 'src/app.js', 'src/csv.js', 'src/demo.js', 'src/i18n.js',
+  'index.html', 'src/style.css','assets/rainline-hero.jpg','assets/rainline-loop.webp', 'src/app.js', 'src/csv.js', 'src/demo.js', 'src/i18n.js',
   'manifest.webmanifest', 'assets/mark.svg', 'assets/icon-192.png', 'assets/icon-512.png',
 ].map(path => new URL(path, base).href));
 

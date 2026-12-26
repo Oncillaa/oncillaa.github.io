@@ -2,8 +2,8 @@
    Private tracks and user-selected videos have no network requests and are never cached. */
 const root=new URL(self.registration.scope);
 const prefix='clipforge-static:'+root.pathname+':';
-const cacheName=prefix+'1.0.2';
-const paths=['index.html','style.css','src/app.mjs','src/core.mjs','src/i18n.mjs','assets/favicon.svg','assets/icons.svg','assets/night-shift.svg'];
+const cacheName=prefix+'1.0.2-night-lab';
+const paths=['index.html','style.css','assets/rainline-hero.jpg','assets/rainline-loop.webp','src/app.mjs','src/core.mjs','src/i18n.mjs','assets/favicon.svg','assets/icons.svg','assets/night-shift.svg'];
 const urls=paths.map(p=>new URL(p,root).href);
 const permitted=new Set(urls);
 self.addEventListener('install',event=>{

@@ -1,79 +1,89 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-rain="off">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1118">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1119">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Три флагманских инструмента Oncilla: рабочее пространство ИИ-задач, редактор анимаций и локальный анализатор репозиториев.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Oncilla — Flagship collection</title>
-  <link rel="icon" href="assets/oncilla.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../archive.css">
-<link rel="stylesheet" href="../pavilion.css?v=rain-full-v2"><script defer src="../pavilion-motion.js?v=rain-full-v2"></script></head>
-<body class="archive pavilion archive-flagships">
-  <a class="skip" href="#products">К приложениям</a>
-  <header class="header">
-    <div class="shell masthead">
-      <a class="brand" href="../" aria-label="Oncilla, главная"><img src="../archive-assets/mark.svg" alt="" width="43" height="43"><span class="brand-text"><strong>ONCILLA</strong><small>DIGITAL ARCHIVE</small></span></a>
-      <span class="archive-edition">OPEN SOURCE / 2026</span><nav class="archive-nav" aria-label="Коллекции"><a href="../">Инструменты</a><a href="../apps/">Мастерская</a><a href="./" aria-current="page">Флагманы</a></nav><a class="external-link" href="https://github.com/Oncillaa">GitHub <span aria-hidden="true">↗</span></a>
+  <meta content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+  <title>Флагманы · Oncilla Night Lab</title>
+  <link rel="icon" href="../pavilion-assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../pavilion.css?v=night-lab">
+  <script defer src="../pavilion-motion.js?v=night-lab"></script>
+</head>
+<body>
+  <a class="skip-link" href="#products">К флагманам</a>
+  <div class="city" aria-hidden="true"></div>
+  <div class="rain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="../" aria-label="Oncilla Night Lab, главная">
+        <img src="../pavilion-assets/mark.svg" alt="" width="36" height="36">
+        <span><strong>ONCILLA</strong><small>NIGHT LAB</small></span>
+    </a>
+      <nav aria-label="Коллекции">
+        <a href="../">Инструменты</a>
+        <a href="../apps/">Мастерская</a>
+        <a href="../flagships/" aria-current="page">Флагманы</a>
+      </nav>
+      <a class="github" href="https://github.com/Oncillaa">GitHub</a>
+      <button type="button" id="rainToggle" class="rain-toggle" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 4 10m8-6-3 6m8-6-3 6m7-6-3 6M6 14l-3 6m8-6-3 6m8-6-3 6m8-6-3 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span><strong>Дождь</strong><small id="rainState">выключен</small></span>
+        <i aria-hidden="true"></i>
+      </button>
     </div>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="headline">
-      <div class="rain-stage rain-collection"><div class="rain-backdrop" aria-hidden="true"><img src="../pavilion-assets/rainline-hero.jpg" width="1672" height="941" alt=""><canvas class="rain-canvas" aria-hidden="true"></canvas></div><div class="hero-main">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> DIGITAL ARCHIVE <span class="subslash">/</span> VOLUME 03</p>
-        <h1 id="headline"><span class="headline-line">Флагманская</span><span class="headline-line ink-em">коллекция<span>.</span></span></h1>
-        <p class="lead">Три инструмента для реальных задач: организуй работу с ИИ, собери красивую анимацию продукта, проверь репозиторий до публикации.</p>
-        <div class="hero-actions"><a class="hero-cta" href="#products">Открыть инструменты <span aria-hidden="true">↓</span></a><a class="download-cta" href="https://github.com/Oncillaa/oncilla-agent-desk/releases/download/v1.0.0/Oncilla-Flagships-1.0.zip">Скачать все три для ПК <span aria-hidden="true">↗</span><small>ZIP · Node.js 20+</small></a></div>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">ONCILLA / ЛОКАЛЬНЫЕ ИНСТРУМЕНТЫ</p>
+        <h1 id="hero-title">Флагманская<br>коллекция<span>.</span></h1>
+        <p class="hero-description">Организуй задачи для ИИ в Agent Desk, собери анимацию в Motion и проверь свой репозиторий в RepoGuard.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#products">К флагманам</a>
+          <a href="https://github.com/Oncillaa/oncilla-agent-desk/releases/download/v1.0.0/Oncilla-Flagships-1.0.zip">Скачать для ПК · ZIP, Node.js 20+</a>
+        </div>
       </div>
-      <figure class="archive-hero-art"><img src="../archive-assets/flagship.jpg" width="1000" height="667" alt=""><figcaption><span>PLATE / 003</span><span>MONOLITH SERIES</span></figcaption></figure><div class="rain-caption"><span>RAINLINE / НОЧНОЙ ГОРОД</span><button class="rain-toggle" type="button" aria-pressed="false" hidden>Пауза дождя</button></div></div>
-      <aside class="ledger" data-reveal="section" aria-label="О коллекции">
-        <div class="ledger-head"><span>OPEN SOURCE / 2026</span><span class="status"><i></i> OPEN SOURCE</span></div>
-        <div class="ledger-row"><span>01</span><div>Agent Desk<small>Организация работы</small></div><b>AI</b></div>
-        <div class="ledger-row"><span>02</span><div>Motion<small>Анимации и медиа</small></div><b>FX</b></div>
-        <div class="ledger-row"><span>03</span><div>RepoGuard<small>Проверка кода</small></div><b>QA</b></div>
-        <div class="ledger-foot">Русский / English · MIT<br>Никакой регистрации для веб-версий.</div>
-      </aside>
+      <div class="readout">
+        <strong>03</strong><div>приложения<small>Русский / English · MIT</small></div>
+      </div>
     </section>
-    <div class="sectionline" id="products" data-reveal="text"><p class="eyebrow">01 / ПРОДУКТЫ</p><p>Настоящие рабочие интерфейсы</p></div>
-    <section class="products" aria-label="Флагманские продукты">
-      <article data-reveal="section" class="product agent" aria-labelledby="agent-title">
+    <section aria-label="Флагманские продукты" class="products" id="products">
+      <article aria-labelledby="agent-title" class="product agent">
         <div class="copy">
-          <div class="product-meta"><span class="badge">01</span><span>AI WORKSPACE</span><span class="dot">•</span><span>LOCAL-FIRST</span></div>
           <h2 id="agent-title">Agent Desk</h2>
           <p>Планы, задачи, исполнители и история работы с нейросетями в одном месте. Подготовка заданий Codex и Claude, а для локального Ollama — отдельный мост с явным запуском.</p>
           <ul class="features"><li>Очередь и журнал задач</li><li>Профили агентов</li><li>Экспорт планов</li><li>Локальный мост</li></ul>
-          <div class="actions"><a class="button" href="agent-desk/" aria-label="Открыть Agent Desk">Открыть <span>→</span></a><a href="https://github.com/Oncillaa/oncilla-agent-desk">Исходники</a><a href="https://github.com/Oncillaa/oncilla-agent-desk/releases">Релизы</a></div>
+          <div class="actions"><a aria-label="Открыть Agent Desk" class="primary" href="agent-desk/">Открыть</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-agent-desk">Исходники</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-agent-desk/releases">Релизы</a></div>
           <p class="note">Веб-версия не подключается к аккаунтам или ПК удалённо. Для Ollama нужен локальный мост; Codex/Claude получают задания вручную.</p>
         </div>
-        <a class="preview" href="agent-desk/" aria-label="Открыть Agent Desk"><span class="preview-chrome"><i></i><i></i><i></i><span>AGENT DESK / WORKSPACE</span><b>01</b></span><img src="assets/agent-desk.jpg" alt="Реальный интерфейс Agent Desk, панель задач" width="1440" height="900" loading="eager"></a>
+        <a aria-label="Открыть Agent Desk" class="preview" href="agent-desk/"><img alt="Реальный интерфейс Agent Desk, панель задач" height="900" loading="eager" src="assets/agent-desk.jpg" width="1440"/></a>
       </article>
-      <article data-reveal="section" class="product motion" aria-labelledby="motion-title">
+      <article aria-labelledby="motion-title" class="product motion">
         <div class="copy">
-          <div class="product-meta"><span class="badge">02</span><span>MOTION STUDIO</span><span class="dot">•</span><span>CANVAS</span></div>
           <h2 id="motion-title">Motion</h2>
           <p>Собери короткую анимацию интерфейса или демонстрацию релиза. Редактируй слои, ключевые кадры, цвета и типографику на живом холсте.</p>
           <ul class="features"><li>Таймлайн и ключи</li><li>Импорт своих изображений</li><li>Сохранение проекта</li><li>Рендер без звука</li></ul>
-          <div class="actions"><a class="button" href="motion/" aria-label="Открыть Motion">Открыть <span>→</span></a><a href="https://github.com/Oncillaa/oncilla-motion">Исходники</a><a href="https://github.com/Oncillaa/oncilla-motion/releases">Релизы</a></div>
+          <div class="actions"><a aria-label="Открыть Motion" class="primary" href="motion/">Открыть</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-motion">Исходники</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-motion/releases">Релизы</a></div>
           <p class="note">Поддержка видеоэкспорта зависит от возможностей браузера. Все исходные изображения остаются локальными.</p>
         </div>
-        <a class="preview" href="motion/" aria-label="Открыть Motion"><span class="preview-chrome"><i></i><i></i><i></i><span>MOTION / EDITOR</span><b>02</b></span><img src="assets/motion.jpg" alt="Реальный интерфейс Motion с холстом и таймлайном" width="1440" height="900" loading="lazy"></a>
+        <a aria-label="Открыть Motion" class="preview" href="motion/"><img alt="Реальный интерфейс Motion с холстом и таймлайном" height="900" loading="lazy" src="assets/motion.jpg" width="1440"/></a>
       </article>
-      <article data-reveal="section" class="product guard" aria-labelledby="guard-title">
+      <article aria-labelledby="guard-title" class="product guard">
         <div class="copy">
-          <div class="product-meta"><span class="badge">03</span><span>REPOSITORY INSPECTOR</span><span class="dot">•</span><span>READ-ONLY</span></div>
           <h2 id="guard-title">RepoGuard</h2>
           <p>Предрелизная проверка собственного проекта: индикаторы возможных секретов, конфигурации, зависимостей, документации и тестов. Результаты остаются локально.</p>
           <ul class="features"><li>Выбор своих файлов</li><li>Фильтры замечаний</li><li>Маскировка совпадений</li><li>Отчёт для проверки</li></ul>
-          <div class="actions"><a class="button" href="repoguard/" aria-label="Открыть RepoGuard">Открыть <span>→</span></a><a href="https://github.com/Oncillaa/oncilla-repoguard">Исходники</a><a href="https://github.com/Oncillaa/oncilla-repoguard/releases">Релизы</a></div>
+          <div class="actions"><a aria-label="Открыть RepoGuard" class="primary" href="repoguard/">Открыть</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-repoguard">Исходники</a><a class="secondary" href="https://github.com/Oncillaa/oncilla-repoguard/releases">Релизы</a></div>
           <p class="note">Эвристики помогают найти то, что стоит проверить вручную. Это не гарантия безопасности или покрытия тестами.</p>
         </div>
-        <a class="preview" href="repoguard/" aria-label="Открыть RepoGuard"><span class="preview-chrome"><i></i><i></i><i></i><span>REPOGUARD / FINDINGS</span><b>03</b></span><img src="assets/repoguard.jpg" alt="Реальное окно анализа RepoGuard с результатами" width="1440" height="900" loading="lazy"></a>
+        <a aria-label="Открыть RepoGuard" class="preview" href="repoguard/"><img alt="Реальное окно анализа RepoGuard с результатами" height="900" loading="lazy" src="assets/repoguard.jpg" width="1440"/></a>
       </article>
     </section>
-    <aside class="bottom" data-reveal="section"><div><p class="eyebrow">02 / БОЛЬШЕ ИНСТРУМЕНТОВ</p><h2>Открытая мастерская</h2><p>Ещё 15 приложений для кода, данных, дизайна и учёбы.</p></div><a class="button" href="../apps/">Перейти в мастерскую <span>→</span></a></aside>
+    <aside class="bottom"><div><h2>Открытая мастерская</h2><p>Ещё 15 приложений для кода, данных, дизайна и учёбы.</p></div><a class="primary" href="../apps/">Перейти в мастерскую</a></aside>
   </main>
-  <footer class="shell footer"><span>ONCILLA / DIGITAL ARCHIVE</span><span>Открытый код · Собственные демо-данные</span><a href="https://github.com/Oncillaa">GitHub ↗</a></footer>
+  <footer class="shell footer"><span>ONCILLA / NIGHT LAB</span><span>Открытый код · Собственные демо-данные</span><a href="https://github.com/Oncillaa">GitHub</a></footer>
 </body>
 </html>

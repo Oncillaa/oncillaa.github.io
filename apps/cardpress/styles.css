@@ -1,14 +1,14 @@
 :root {
   color-scheme: dark;
-  --bg: #111a1e;
-  --pane: #182328;
+  --bg: #0a1119;
+  --pane: #0f1923;
   --paper: #eef0e4;
-  --ink: #f0f3e8;
-  --muted: #a3b3b0;
-  --accent: #bcdfc9;
-  --line: #354448;
-  --dim: #1d2b30;
-  --warm: #d3b28d;
+  --ink: #edf4f5;
+  --muted: #bbcbd1;
+  --accent: #a4d6e0;
+  --line: #344d59;
+  --dim: #94a9b5;
+  --warm: #e8bc83;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   font:
     15px/1.45 system-ui,
@@ -1052,4 +1052,39 @@ dialog > p {
   .mast .brand strong {
     font-size: 19px;
   }
+}
+
+/* ONCILLA / Night Lab. Keep both layers in the viewport during scroll. */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  html::before, html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+  }
+  html::before {
+    background:
+      linear-gradient(90deg, rgba(7, 13, 21, .87), rgba(7, 13, 21, .44)),
+      linear-gradient(0deg, rgba(5, 11, 18, .64), rgba(7, 13, 21, .03) 80%),
+      url("assets/rainline-hero.jpg") center / cover no-repeat;
+  }
+  html::after {
+    z-index: -1;
+    opacity: .94;
+    background: url("assets/rainline-loop.webp") center / 360px 240px repeat;
+  }
+  .mast {
+    background: rgba(9, 17, 26, .91);
+    border-color: rgba(158, 194, 212, .24);
+  }
+  .brand, .maker { color: #edf4f5; }
+  .brand small, .eyebrow { color: #a4d6e0; letter-spacing: .11em; }
+  .brand b, .brand strong, .brand h1 { letter-spacing: -.035em; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html::after { display: none; }
 }

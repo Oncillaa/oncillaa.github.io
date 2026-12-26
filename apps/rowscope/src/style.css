@@ -3,19 +3,19 @@
   color: #e7edf5;
   background: #0b1018;
   color-scheme: dark;
-  --canvas: #0b1018;
-  --panel: #111925;
-  --section: #151f2d;
-  --subtle: #182332;
-  --border: #273448;
-  --quiet-border: #202c3c;
-  --text: #e7edf5;
+  --canvas: #0a1119;
+  --panel: #0f1923;
+  --section: #162632;
+  --subtle: #94a9b5;
+  --border: #344d59;
+  --quiet-border: #233742;
+  --text: #edf4f5;
   --soft: #bdc9d8;
-  --muted: #9baac0;
-  --muted-mid: #8293ac;
-  --blue: #99caff;
-  --bright: #8ebdf5;
-  --amber: #ebbb72;
+  --muted: #bbcbd1;
+  --muted-mid: #94a9b5;
+  --blue: #a4d6e0;
+  --bright: #a4d6e0;
+  --amber: #e8bc83;
   --safe: #8bd1bb;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   font-synthesis: none;
@@ -277,4 +277,39 @@ textarea { min-width: 0; width: 100%; resize: vertical; border: 1px solid #2e405
 @media (max-width: 360px) {
   .top-inner { flex-wrap: wrap; padding-block: 8px; }
   .top-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+}
+
+/* ONCILLA / Night Lab. Keep both layers in the viewport during scroll. */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  html::before, html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+  }
+  html::before {
+    background:
+      linear-gradient(90deg, rgba(7, 13, 21, .87), rgba(7, 13, 21, .44)),
+      linear-gradient(0deg, rgba(5, 11, 18, .64), rgba(7, 13, 21, .03) 80%),
+      url("../assets/rainline-hero.jpg") center / cover no-repeat;
+  }
+  html::after {
+    z-index: -1;
+    opacity: .94;
+    background: url("../assets/rainline-loop.webp") center / 360px 240px repeat;
+  }
+  .topbar {
+    background: rgba(9, 17, 26, .91);
+    border-color: rgba(158, 194, 212, .24);
+  }
+  .brand, .maker { color: #edf4f5; }
+  .brand small, .eyebrow { color: #a4d6e0; letter-spacing: .11em; }
+  .brand b, .brand strong, .brand h1 { letter-spacing: -.035em; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html::after { display: none; }
 }

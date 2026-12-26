@@ -2,9 +2,9 @@
 // Explicit offline opt-in. The cache holds only this app's static shell, never imported images or PNG exports.
 const root=new URL(self.registration.scope);
 const prefix='frameproof / '+root.href+' / ';
-const name=prefix+'v2';
+const name=prefix+'v2-night-lab';
 const index=new URL('index.html',root).href;
-const urls=new Set(['index.html','style.css','app.mjs','core.mjs','preflight.mjs','renderer.mjs','demo.mjs','i18n.mjs',
+const urls=new Set(['index.html','style.css','assets/rainline-hero.jpg','assets/rainline-loop.webp','app.mjs','core.mjs','preflight.mjs','renderer.mjs','demo.mjs','i18n.mjs',
   'manifest.webmanifest','assets/icon.svg','assets/install-192.png','assets/install-512.png'].map(p=>new URL(p,root).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(name);

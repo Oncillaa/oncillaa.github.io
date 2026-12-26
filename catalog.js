@@ -91,5 +91,6 @@
   addEventListener('popstate', restore);
   addEventListener('hashchange', restore);
   addEventListener('pageshow', () => requestAnimationFrame(restore));
+  document.getElementById('controls').hidden = false;
   restore();
 })();
